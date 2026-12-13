@@ -1,0 +1,20 @@
+{
+  "exams": [
+    {
+      "id": "community-post-workshop",
+      "file": "community-post-workshop.json"
+    },
+    {
+      "id": "community-pre-workshop",
+      "file": "community-pre-workshop.json"
+    },
+    {
+      "id": "digital-skills",
+      "file": "digital-skills.json"
+    },
+    {
+      "id": "sample-exam",
+      "file": "sample-exam.json"
+    }
+  ]
+}

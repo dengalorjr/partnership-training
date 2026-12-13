@@ -1,0 +1,17 @@
+{
+  "id": "sample-exam",
+  "title": { "en": "Sample Timed Exam", "ar": "امتحان تجريبي بمؤقت" },
+  "description": { "en": "Demonstrates timer, random order and no backward navigation. Copy this file to start a new exam.", "ar": "يوضح المؤقت والترتيب العشوائي ومنع الرجوع. انسخ هذا الملف لبدء امتحان جديد." },
+  "category": { "en": "Demo", "ar": "تجريبي" },
+  "icon": "⏱️", "duration": 2, "passingScore": 50, "status": "active", "languages": ["en", "ar"],
+  "settings": { "timer": true, "shuffleQuestions": true, "shuffleAnswers": true, "allowBack": false, "showCorrectAnswers": true },
+  "questions": [
+    { "id": 1, "type": "multiple-choice", "question": { "en": "What is 7 × 6?", "ar": "ما ناتج 7 × 6؟" },
+      "options": [ { "en": "42", "ar": "42" }, { "en": "36", "ar": "36" }, { "en": "48", "ar": "48" } ], "correctAnswer": 0, "points": 10 },
+    { "id": 2, "type": "multiple-select", "question": { "en": "Which are prime numbers?", "ar": "أي من الأعداد التالية أولي؟" },
+      "options": [ { "en": "2", "ar": "2" }, { "en": "9", "ar": "9" }, { "en": "11", "ar": "11" }, { "en": "15", "ar": "15" } ], "correctAnswer": [0, 2], "points": 15 },
+    { "id": 3, "type": "true-false", "question": { "en": "The Nile flows through Egypt.", "ar": "نهر النيل يجري في مصر." }, "correctAnswer": true, "points": 10 },
+    { "id": 4, "type": "short-answer", "question": { "en": "Capital of Egypt?", "ar": "ما عاصمة مصر؟" },
+      "acceptedAnswers": { "en": ["cairo"], "ar": ["القاهرة"] }, "points": 15 }
+  ]
+}

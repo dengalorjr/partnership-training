@@ -1,0 +1,177 @@
+{
+  "id": "community-pre-workshop",
+  "title": {
+    "en": "Community Partnership & Networking — Pre-Workshop Assessment",
+    "ar": "الشراكة والتشبيك المجتمعي — التقييم القبلي"
+  },
+  "description": {
+    "en": "Check your starting knowledge before the workshop.",
+    "ar": "تعرّف على مستوى معرفتك قبل بدء الورشة."
+  },
+  "category": {
+    "en": "Community Development",
+    "ar": "التنمية المجتمعية"
+  },
+  "icon": "📋",
+  "duration": 3,
+  "passingScore": 60,
+  "status": "active",
+  "languages": [
+    "en",
+    "ar"
+  ],
+  "settings": {
+    "timer": false,
+    "shuffleQuestions": false,
+    "shuffleAnswers": false,
+    "allowBack": true,
+    "showCorrectAnswers": false
+  },
+  "questions": [
+    {
+      "id": 1,
+      "type": "multiple-choice",
+      "icon": "🤝",
+      "question": {
+        "en": "What is community partnership?",
+        "ar": "ما المقصود بالشراكة المجتمعية؟"
+      },
+      "options": [
+        {
+          "en": "Working independently without coordination.",
+          "ar": "العمل بشكل منفرد دون تنسيق."
+        },
+        {
+          "en": "Two or more organizations working together toward shared goals.",
+          "ar": "تعاون مؤسستين أو أكثر لتحقيق أهداف مشتركة."
+        },
+        {
+          "en": "Competing with other organizations.",
+          "ar": "التنافس مع المؤسسات الأخرى."
+        },
+        {
+          "en": "Providing services without understanding community needs.",
+          "ar": "تقديم الخدمات دون فهم احتياجات المجتمع."
+        }
+      ],
+      "correctAnswer": 1,
+      "points": 20
+    },
+    {
+      "id": 2,
+      "type": "multiple-choice",
+      "icon": "🌐",
+      "question": {
+        "en": "Why is networking important for community initiatives?",
+        "ar": "لماذا يُعد التشبيك مهماً للمبادرات المجتمعية؟"
+      },
+      "options": [
+        {
+          "en": "To avoid communication with other organizations.",
+          "ar": "لتجنب التواصل مع المؤسسات الأخرى."
+        },
+        {
+          "en": "To increase competition.",
+          "ar": "لزيادة المنافسة."
+        },
+        {
+          "en": "To build relationships and exchange resources and knowledge.",
+          "ar": "لبناء العلاقات وتبادل الموارد والخبرات."
+        },
+        {
+          "en": "To reduce community participation.",
+          "ar": "لتقليل المشاركة المجتمعية."
+        }
+      ],
+      "correctAnswer": 2,
+      "points": 20
+    },
+    {
+      "id": 3,
+      "type": "multiple-choice",
+      "icon": "🎯",
+      "question": {
+        "en": "What is the first step in building an effective partnership?",
+        "ar": "ما الخطوة الأولى لبناء شراكة فعّالة؟"
+      },
+      "options": [
+        {
+          "en": "Identifying common needs and shared objectives.",
+          "ar": "تحديد الاحتياجات المشتركة والأهداف المتفق عليها."
+        },
+        {
+          "en": "Signing an agreement immediately.",
+          "ar": "توقيع اتفاقية مباشرة."
+        },
+        {
+          "en": "Selecting a partner without research.",
+          "ar": "اختيار شريك دون دراسة."
+        },
+        {
+          "en": "Working without a clear plan.",
+          "ar": "العمل دون خطة واضحة."
+        }
+      ],
+      "correctAnswer": 0,
+      "points": 20
+    },
+    {
+      "id": 4,
+      "type": "multiple-choice",
+      "icon": "🫶",
+      "question": {
+        "en": "What does meaningful refugee participation mean?",
+        "ar": "ماذا تعني المشاركة الفاعلة للاجئين؟"
+      },
+      "options": [
+        {
+          "en": "Making decisions on behalf of refugees.",
+          "ar": "اتخاذ القرارات نيابةً عنهم."
+        },
+        {
+          "en": "Limiting their involvement to receiving services.",
+          "ar": "اقتصار دورهم على تلقي الخدمات."
+        },
+        {
+          "en": "Ignoring their feedback.",
+          "ar": "تجاهل آرائهم وملاحظاتهم."
+        },
+        {
+          "en": "Involving refugees in decisions that affect their lives.",
+          "ar": "إشراكهم في القرارات التي تؤثر في حياتهم."
+        }
+      ],
+      "correctAnswer": 3,
+      "points": 20
+    },
+    {
+      "id": 5,
+      "type": "multiple-choice",
+      "icon": "💬",
+      "question": {
+        "en": "What is one important element of successful collaboration?",
+        "ar": "ما أحد العناصر المهمة لنجاح التعاون؟"
+      },
+      "options": [
+        {
+          "en": "Keeping information confidential from partners.",
+          "ar": "إخفاء المعلومات عن الشركاء."
+        },
+        {
+          "en": "Trust, communication, and shared responsibility.",
+          "ar": "الثقة والتواصل والمسؤولية المشتركة."
+        },
+        {
+          "en": "Avoiding joint planning.",
+          "ar": "تجنب التخطيط المشترك."
+        },
+        {
+          "en": "Working without defined roles.",
+          "ar": "العمل دون تحديد الأدوار."
+        }
+      ],
+      "correctAnswer": 1,
+      "points": 20
+    }
+  ]
+}

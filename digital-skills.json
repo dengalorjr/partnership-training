@@ -1,0 +1,18 @@
+{
+  "id": "digital-skills",
+  "title": { "en": "Digital Skills Basics", "ar": "أساسيات المهارات الرقمية" },
+  "description": { "en": "A quick check of everyday digital skills and online safety.", "ar": "اختبار سريع للمهارات الرقمية اليومية والأمان على الإنترنت." },
+  "category": { "en": "Digital Literacy", "ar": "الثقافة الرقمية" },
+  "icon": "💻", "duration": 5, "passingScore": 60, "status": "active", "languages": ["en", "ar"],
+  "settings": { "timer": false, "shuffleQuestions": true, "shuffleAnswers": true, "allowBack": true, "showCorrectAnswers": true },
+  "questions": [
+    { "id": 1, "type": "multiple-choice", "question": { "en": "Which password is the strongest?", "ar": "أي كلمة مرور هي الأقوى؟" },
+      "options": [ { "en": "12345678", "ar": "12345678" }, { "en": "mypassword", "ar": "كلمتي" }, { "en": "T7!rQ#9vLp2$", "ar": "T7!rQ#9vLp2$" } ], "correctAnswer": 2, "points": 20 },
+    { "id": 2, "type": "multiple-select", "question": { "en": "Select all safe online habits.", "ar": "اختر جميع العادات الآمنة على الإنترنت." },
+      "options": [ { "en": "Enable two-step verification", "ar": "تفعيل التحقق بخطوتين" }, { "en": "Share your password with friends", "ar": "مشاركة كلمة المرور مع الأصدقاء" }, { "en": "Update your apps regularly", "ar": "تحديث التطبيقات باستمرار" }, { "en": "Click unknown links in emails", "ar": "الضغط على روابط مجهولة في البريد" } ], "correctAnswer": [0, 2], "points": 20 },
+    { "id": 3, "type": "true-false", "question": { "en": "A .pdf file can be opened on most phones and computers.", "ar": "يمكن فتح ملف pdf على أغلب الهواتف والحواسيب." }, "correctAnswer": true, "points": 20 },
+    { "id": 4, "type": "true-false", "question": { "en": "Public Wi-Fi is always safe for banking.", "ar": "شبكات الواي فاي العامة آمنة دائماً للمعاملات البنكية." }, "correctAnswer": false, "points": 20 },
+    { "id": 5, "type": "short-answer", "question": { "en": "What does \"www\" stand for? (three words)", "ar": "ما اسم الشبكة التي تربط العالم بالإنترنت؟ (كلمة واحدة)" },
+      "acceptedAnswers": { "en": ["world wide web"], "ar": ["الويب", "الانترنت", "الإنترنت"] }, "points": 20 }
+  ]
+}

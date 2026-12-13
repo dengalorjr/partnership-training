@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>منشئ الاختبارات</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#172B4D;--blue:#2457A6;--orange:#F28C28;--sky:#EAF2FC;--text:#263238;--muted:#55657A}
+*{box-sizing:border-box}body{margin:0;font-family:Alexandria,"Segoe UI",Tahoma,Arial,sans-serif;background:#F5F7FA;color:var(--text)}
+header{background:var(--navy);color:#fff;padding:14px 20px;border-bottom:4px solid var(--orange);position:sticky;top:0;z-index:5}
+header h1{margin:0 0 10px;font-size:1.15rem}.bar{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:9px 14px;background:var(--sky);color:var(--navy);font-weight:600}
+a.btn{font:inherit;border-radius:10px;padding:9px 14px;background:var(--sky);color:var(--navy);font-weight:600;text-decoration:none;display:inline-block}button.pri{background:var(--orange);color:#fff}button:hover{filter:brightness(.95)}
+main{max-width:900px;margin:0 auto;padding:18px}
+.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:16px;box-shadow:0 2px 12px rgba(23,43,77,.08)}
+h2{margin:0 0 12px;font-size:1.05rem;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;padding:9px 11px;border:1.5px solid #cfdaea;border-radius:10px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--blue)}textarea{resize:vertical;min-height:54px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}.checks label{display:flex;gap:6px;align-items:center;color:var(--text);margin:0}
+.q{border:1.5px solid #dbe5f3;border-radius:14px;padding:14px;margin:12px 0;background:#FBFCFE}
+.qhead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.qhead .num{font-weight:700;color:var(--navy);margin-inline-end:auto}
+.qhead select,.qhead input{width:auto}.qhead input{width:80px}.tool{padding:6px 10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.orow{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:8px;align-items:center;margin-bottom:6px}
+.x{background:#FCEBEB;color:#D94A4A;padding:6px 10px}.hint{font-size:.8rem;color:var(--muted);margin:2px 0 8px}
+.errs{background:#FCEBEB;border:1.5px solid #D94A4A;color:#8c2323;border-radius:12px;padding:12px 18px;margin-bottom:16px}.errs ul{margin:6px 0 0;padding-inline-start:20px}
+.ok{background:#E8F6EF;border-color:#249B62;color:#14603c}
+@media(max-width:600px){.pair{grid-template-columns:1fr}.orow{grid-template-columns:auto 1fr auto}.orow input[dir=ltr]{grid-column:2/3}}
+</style>
+</head>
+<body>
+<header><h1>🛠️ منشئ الاختبارات</h1>
+<div class="bar"><a class="btn" href="./index.html">← الرئيسية</a><button id="bNew" type="button">اختبار جديد</button><button id="bOpen" type="button">فتح ملف اختبار</button><button id="bPrev" type="button">معاينة</button><button id="bDl" class="pri" type="button">تحميل ملف الاختبار</button></div>
+<input type="file" id="file" accept=".json,application/json" hidden></header>
+<main>
+<div id="errs" class="errs" hidden role="alert"></div>
+<section class="card"><h2>بيانات الاختبار</h2>
+<div class="grid">
+<div><label>المعرّف id (إنجليزي صغير وشرطات)</label><input type="text" dir="ltr" data-p="id" placeholder="my-exam"></div>
+<div><label>الأيقونة (إيموجي)</label><input type="text" data-p="icon" maxlength="4"></div>
+<div><label>المدة بالدقائق</label><input type="number" min="0" data-p="duration"></div>
+<div><label>درجة النجاح %</label><input type="number" min="0" max="100" data-p="passingScore"></div>
+<div><label>الترتيب في الصفحة الرئيسية (اختياري)</label><input type="number" min="1" data-p="order"></div>
+<div><label>الحالة</label><select data-p="status"><option value="active">مفعّل</option><option value="inactive">متوقف</option></select></div>
+</div>
+<div class="pair" style="margin-top:12px"><div><label>العنوان (عربي)</label><input type="text" data-p="title.ar"></div><div><label>Title (English)</label><input type="text" dir="ltr" data-p="title.en"></div></div>
+<div class="pair"><div><label>الوصف (عربي)</label><textarea data-p="description.ar"></textarea></div><div><label>Description (English)</label><textarea dir="ltr" data-p="description.en"></textarea></div></div>
+<div class="pair"><div><label>التصنيف (عربي)</label><input type="text" data-p="category.ar"></div><div><label>Category (English)</label><input type="text" dir="ltr" data-p="category.en"></div></div>
+<label>اللغات المتاحة للاختبار</label>
+<div class="checks"><label><input type="checkbox" data-p="languages.ar"> العربية</label><label><input type="checkbox" data-p="languages.en"> English</label></div>
+<label style="margin-top:12px">الإعدادات</label>
+<div class="checks"><label><input type="checkbox" data-p="settings.timer"> مؤقت تنازلي</label><label><input type="checkbox" data-p="settings.shuffleQuestions"> ترتيب الأسئلة عشوائي</label><label><input type="checkbox" data-p="settings.shuffleAnswers"> ترتيب الإجابات عشوائي</label><label><input type="checkbox" data-p="settings.allowBack"> السماح بالرجوع للسؤال السابق</label><label><input type="checkbox" data-p="settings.showCorrectAnswers"> إظهار الإجابات الصحيحة بعد التسليم</label></div>
+</section>
+<section class="card"><h2>الأسئلة (<span id="qcount">0</span>)</h2><div id="qs"></div><button id="bAdd" class="pri" type="button">+ إضافة سؤال</button></section>
+</main>
+<script src="./js/exam-manager.js"></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s), DKEY = "exam-builder-draft";
+  const TYPES = { "multiple-choice": "اختيار من متعدد (إجابة واحدة)", "multiple-select": "اختيار من متعدد (أكثر من إجابة)", "true-false": "صح / خطأ", "short-answer": "إجابة قصيرة" };
+  const bi = () => ({ ar: "", en: "" });
+  const blank = () => ({ id: "", icon: "📝", duration: 10, passingScore: 60, order: "", status: "active", title: bi(), description: bi(), category: bi(), languages: { ar: true, en: true },
+    settings: { timer: false, shuffleQuestions: false, shuffleAnswers: false, allowBack: true, showCorrectAnswers: false }, questions: [] });
+  const newQ = (type = "multiple-choice") => normQ({ type, q: bi(), points: 10, options: [], correct: [], tf: true, accepted: bi() });
+  let ex = blank();
+
+  function normQ(q) {
+    if (q.type === "multiple-choice" || q.type === "multiple-select") {
+      while (q.options.length < 2) q.options.push(bi());
+      q.correct = q.type === "multiple-choice" ? q.correct.slice(0, 1) : q.correct;
+    }
+    return q;
+  }
+  const store = () => { try { localStorage.setItem(DKEY, JSON.stringify(ex)); } catch (e) {} };
+  const getP = (o, p) => p.split(".").reduce((a, k) => a[k], o);
+  const setP = (o, p, v) => { const k = p.split("."), l = k.pop(); getP(o, k.join(".") || "x") ; k.reduce((a, x) => a[x], o)[l] = v; };
+  function h(tag, a = {}, ...c) {
+    const e = document.createElement(tag);
+    for (const k in a) k === "on" ? Object.entries(a.on).forEach(([ev, f]) => e.addEventListener(ev, f)) : (e[k] = a[k]);
+    e.append(...c.flat().filter(x => x != null)); return e;
+  }
+  const txt = (obj, k, ph, extra = {}) => h("input", Object.assign({ type: "text", value: obj[k] || "", placeholder: ph, on: { input: e => { obj[k] = e.target.value; store(); } } }, extra));
+
+  function bindMeta() {
+    document.querySelectorAll("[data-p]").forEach(el => {
+      const cb = el.type === "checkbox", v = (() => { try { return el.dataset.p.split(".").reduce((a, k) => a[k], ex); } catch (e) { return ""; } })();
+      cb ? (el.checked = !!v) : (el.value = v ?? "");
+      el.oninput = el.onchange = () => {
+        const parts = el.dataset.p.split("."), last = parts.pop(), o = parts.reduce((a, k) => a[k], ex);
+        o[last] = cb ? el.checked : el.value; store();
+      };
+    });
+  }
+
+  function card(q, i) {
+    const move = d => () => { const j = i + d; if (j < 0 || j >= ex.questions.length) return; [ex.questions[i], ex.questions[j]] = [ex.questions[j], ex.questions[i]]; renderQs(); store(); };
+    const tool = (t, title, f) => h("button", { type: "button", className: "tool", textContent: t, title, on: { click: f } });
+    const typeSel = h("select", { on: { change: e => { q.type = e.target.value; if (q.type !== "multiple-select") q.correct = q.correct.slice(0, 1); normQ(q); renderQs(); store(); } } },
+      Object.entries(TYPES).map(([v, l]) => h("option", { value: v, textContent: l, selected: v === q.type })));
+    const head = h("div", { className: "qhead" }, h("span", { className: "num", textContent: "السؤال " + (i + 1) }), typeSel,
+      h("label", { style: "margin:0", textContent: "الدرجة" }), h("input", { type: "number", min: 1, value: q.points, on: { input: e => { q.points = e.target.value; store(); } } }),
+      tool("↑", "أعلى", move(-1)), tool("↓", "أسفل", move(1)),
+      tool("⧉", "نسخ", () => { ex.questions.splice(i + 1, 0, JSON.parse(JSON.stringify(q))); renderQs(); store(); }),
+      h("button", { type: "button", className: "x tool", textContent: "✕", title: "حذف", on: { click: () => { if (confirm("حذف هذا السؤال؟")) { ex.questions.splice(i, 1); renderQs(); store(); } } } }));
+    const text = h("div", { className: "pair" }, txt(q.q, "ar", "نص السؤال بالعربية"), txt(q.q, "en", "Question text (English)", { dir: "ltr" }));
+    const body = h("div");
+    if (q.type === "multiple-choice" || q.type === "multiple-select") {
+      const multi = q.type === "multiple-select";
+      body.append(h("p", { className: "hint", textContent: multi ? "علّم كل الإجابات الصحيحة بالمربعات." : "علّم الإجابة الصحيحة بالدائرة." }));
+      q.options.forEach((o, j) => body.append(h("div", { className: "orow" },
+        h("input", { type: multi ? "checkbox" : "radio", name: "c" + i, checked: q.correct.includes(j), title: "إجابة صحيحة",
+          on: { change: e => { q.correct = multi ? (e.target.checked ? [...new Set([...q.correct, j])] : q.correct.filter(x => x !== j)) : [j]; store(); } } }),
+        txt(o, "ar", "الخيار بالعربية"), txt(o, "en", "Option (English)", { dir: "ltr" }),
+        h("button", { type: "button", className: "x", textContent: "✕", title: "حذف الخيار", on: { click: () => {
+          if (q.options.length <= 2) return alert("يلزم خياران على الأقل");
+          q.options.splice(j, 1); q.correct = q.correct.filter(x => x !== j).map(x => x > j ? x - 1 : x); renderQs(); store(); } } }))));
+      body.append(h("button", { type: "button", textContent: "+ خيار", on: { click: () => { q.options.push(bi()); renderQs(); store(); } } }));
+    } else if (q.type === "true-false") {
+      body.append(h("div", { className: "checks" }, [[true, "صح"], [false, "خطأ"]].map(([v, l]) => h("label", {},
+        h("input", { type: "radio", name: "tf" + i, checked: q.tf === v, on: { change: () => { q.tf = v; store(); } } }), " الإجابة الصحيحة: " + l))));
+    } else {
+      body.append(h("p", { className: "hint", textContent: "اكتب الإجابات المقبولة مفصولة بفاصلة. لا يُفرّق بين الحروف الكبيرة والصغيرة ولا التشكيل." }),
+        h("div", { className: "pair" }, txt(q.accepted, "ar", "الإجابات المقبولة بالعربية"), txt(q.accepted, "en", "Accepted answers (English)", { dir: "ltr" })));
+    }
+    return h("div", { className: "q" }, head, text, body);
+  }
+  function renderQs() { const b = $("#qs"); b.innerHTML = ""; ex.questions.forEach((q, i) => b.append(card(q, i))); $("#qcount").textContent = ex.questions.length; }
+  function renderAll() { bindMeta(); renderQs(); }
+
+  const split = s => String(s || "").split(/[,،]/).map(x => x.trim()).filter(Boolean);
+  function toJSON() {
+    const L = ["ar", "en"].filter(l => ex.languages[l]);
+    const o = { id: ex.id.trim(), title: ex.title, description: ex.description, category: ex.category, icon: ex.icon || "📝", duration: +ex.duration || 0, passingScore: +ex.passingScore || 0, status: ex.status, languages: L, settings: ex.settings };
+    if (ex.order !== "" && ex.order != null) o.order = +ex.order;
+    o.questions = ex.questions.map((q, i) => {
+      const b = { id: i + 1, type: q.type, question: q.q, points: +q.points || 1 };
+      if (q.type === "multiple-choice") { b.options = q.options; b.correctAnswer = q.correct.length ? q.correct[0] : -1; }
+      else if (q.type === "multiple-select") { b.options = q.options; b.correctAnswer = q.correct.slice().sort((x, y) => x - y); }
+      else if (q.type === "true-false") b.correctAnswer = !!q.tf;
+      else b.acceptedAnswers = { ar: split(q.accepted.ar), en: split(q.accepted.en) };
+      return b;
+    });
+    return o;
+  }
+  function fromJSON(j) {
+    const t = o => ({ ar: (o && o.ar) || "", en: (o && o.en) || (typeof o === "string" ? o : "") }), d = blank(), L = j.languages || ["ar", "en"];
+    ex = Object.assign(d, { id: j.id || "", icon: j.icon || "📝", duration: j.duration ?? 0, passingScore: j.passingScore ?? 60, order: j.order ?? "", status: j.status || "active",
+      title: t(j.title), description: t(j.description), category: t(j.category), languages: { ar: L.includes("ar"), en: L.includes("en") }, settings: Object.assign(d.settings, j.settings) });
+    ex.questions = (j.questions || []).map(q => normQ({ type: q.type, q: t(q.question), points: q.points || 1, options: (q.options || []).map(t),
+      correct: q.type === "multiple-select" ? [].concat(q.correctAnswer) : q.type === "multiple-choice" ? [q.correctAnswer] : [], tf: q.correctAnswer !== false,
+      accepted: { ar: ((q.acceptedAnswers || {}).ar || []).join("، "), en: ((q.acceptedAnswers || {}).en || []).join(", ") } }));
+  }
+
+  function problems() {
+    const p = [], j = toJSON(), L = j.languages, isCh = q => q.type === "multiple-choice" || q.type === "multiple-select";
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(j.id)) p.push("المعرّف id مطلوب: حروف إنجليزية صغيرة وأرقام وشرطات فقط");
+    if (!L.length) p.push("اختر لغة واحدة على الأقل");
+    if (j.passingScore < 0 || j.passingScore > 100) p.push("درجة النجاح يجب أن تكون بين 0 و100");
+    L.forEach(l => { if (!ex.title[l].trim()) p.push(`العنوان (${l === "ar" ? "عربي" : "English"}) فارغ`); });
+    if (!ex.questions.length) p.push("أضف سؤالاً واحداً على الأقل");
+    ex.questions.forEach((q, i) => {
+      const n = `السؤال ${i + 1}: `;
+      L.forEach(l => {
+        if (!q.q[l].trim()) p.push(n + `النص (${l}) فارغ`);
+        if (isCh(q)) q.options.forEach((o, k) => { if (!o[l].trim()) p.push(n + `الخيار ${k + 1} (${l}) فارغ`); });
+      });
+      if (q.type === "multiple-choice" && q.correct.length !== 1) p.push(n + "حدّد الإجابة الصحيحة");
+      if (q.type === "multiple-select" && !q.correct.length) p.push(n + "حدّد إجابة صحيحة واحدة على الأقل");
+      if (q.type === "short-answer" && !split(q.accepted.ar).length && !split(q.accepted.en).length) p.push(n + "اكتب إجابة مقبولة واحدة على الأقل");
+    });
+    return p.length ? p : ExamManager.validate(j);
+  }
+  function showErrs(p) {
+    const e = $("#errs"); e.hidden = false; e.classList.toggle("ok", !p.length); e.innerHTML = "";
+    if (!p.length) return e.append("✓ الاختبار سليم");
+    e.append("يرجى تصحيح ما يلي:", h("ul", {}, p.map(x => h("li", { textContent: x })))); scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  $("#bAdd").onclick = () => { ex.questions.push(newQ()); renderQs(); store(); const c = $("#qs").lastElementChild; c && c.scrollIntoView({ behavior: "smooth", block: "center" }); };
+  $("#bNew").onclick = () => { if (confirm("بدء اختبار جديد؟ ستُمسح المسودة الحالية.")) { ex = blank(); $("#errs").hidden = true; renderAll(); store(); } };
+  $("#bOpen").onclick = () => $("#file").click();
+  $("#file").onchange = e => {
+    const f = e.target.files[0]; if (!f) return; const r = new FileReader();
+    r.onload = () => { try { fromJSON(JSON.parse(r.result)); $("#errs").hidden = true; renderAll(); store(); } catch (err) { showErrs(["تعذّر قراءة الملف: " + err.message]); } };
+    r.readAsText(f, "utf-8"); e.target.value = "";
+  };
+  $("#bDl").onclick = () => {
+    const p = problems(); showErrs(p); if (p.length) return;
+    const j = toJSON(), a = h("a", { href: URL.createObjectURL(new Blob([JSON.stringify(j, null, 2)], { type: "application/json" })), download: j.id + ".json" });
+    document.body.append(a); a.click(); a.remove();
+  };
+  $("#bPrev").onclick = () => {
+    const p = problems(); showErrs(p); if (p.length) return;
+    try { sessionStorage.setItem("exam-preview", JSON.stringify(toJSON())); } catch (e) {}
+    window.open("./index.html?preview=1", "_blank");
+  };
+  addEventListener("beforeunload", e => { if (ex.questions.length) { e.preventDefault(); e.returnValue = ""; } });
+  try { const d = JSON.parse(localStorage.getItem(DKEY)); if (d && d.questions) ex = d; } catch (e) {}
+  renderAll();
+})();
+</script>
+</body>
+</html>

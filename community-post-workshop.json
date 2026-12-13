@@ -1,0 +1,177 @@
+{
+  "id": "community-post-workshop",
+  "title": {
+    "en": "Community Partnership & Networking — Post-Workshop Assessment",
+    "ar": "الشراكة والتشبيك المجتمعي — التقييم البعدي"
+  },
+  "description": {
+    "en": "Reflect on what you have learned and achieved.",
+    "ar": "قيّم ما اكتسبته من معرفة ومهارات خلال الورشة."
+  },
+  "category": {
+    "en": "Community Development",
+    "ar": "التنمية المجتمعية"
+  },
+  "icon": "🏅",
+  "duration": 3,
+  "passingScore": 60,
+  "status": "active",
+  "languages": [
+    "en",
+    "ar"
+  ],
+  "settings": {
+    "timer": false,
+    "shuffleQuestions": false,
+    "shuffleAnswers": false,
+    "allowBack": true,
+    "showCorrectAnswers": false
+  },
+  "questions": [
+    {
+      "id": 1,
+      "type": "multiple-choice",
+      "icon": "🗺️",
+      "question": {
+        "en": "What is stakeholder mapping used for?",
+        "ar": "ما الهدف من تحليل خريطة أصحاب المصلحة؟"
+      },
+      "options": [
+        {
+          "en": "Identifying relevant individuals and organizations and understanding their interests.",
+          "ar": "تحديد الأفراد والمؤسسات المعنية وفهم اهتماماتهم."
+        },
+        {
+          "en": "Eliminating potential partners.",
+          "ar": "استبعاد الشركاء المحتملين."
+        },
+        {
+          "en": "Replacing community consultation.",
+          "ar": "الاستغناء عن التشاور المجتمعي."
+        },
+        {
+          "en": "Avoiding collaboration.",
+          "ar": "تجنب التعاون."
+        }
+      ],
+      "correctAnswer": 0,
+      "points": 20
+    },
+    {
+      "id": 2,
+      "type": "multiple-choice",
+      "icon": "📝",
+      "question": {
+        "en": "What should a partnership agreement clearly define?",
+        "ar": "ماذا يجب أن تحدد اتفاقية الشراكة بوضوح؟"
+      },
+      "options": [
+        {
+          "en": "Only the names of participating organizations.",
+          "ar": "أسماء المؤسسات المشاركة فقط."
+        },
+        {
+          "en": "The responsibilities, roles, objectives, and expectations of each partner.",
+          "ar": "مسؤوليات وأدوار وأهداف وتوقعات كل شريك."
+        },
+        {
+          "en": "Only the financial contributions.",
+          "ar": "المساهمات المالية فقط."
+        },
+        {
+          "en": "No specific responsibilities.",
+          "ar": "عدم تحديد مسؤوليات واضحة."
+        }
+      ],
+      "correctAnswer": 1,
+      "points": 20
+    },
+    {
+      "id": 3,
+      "type": "multiple-choice",
+      "icon": "🌱",
+      "question": {
+        "en": "How can organizations build trust with refugee communities?",
+        "ar": "كيف يمكن للمؤسسات بناء الثقة مع مجتمعات اللاجئين؟"
+      },
+      "options": [
+        {
+          "en": "Making decisions without consultation.",
+          "ar": "اتخاذ القرارات دون التشاور معهم."
+        },
+        {
+          "en": "Promising services they cannot provide.",
+          "ar": "تقديم وعود لا يمكن تنفيذها."
+        },
+        {
+          "en": "Listening, respecting cultural differences, and involving communities in decisions.",
+          "ar": "الاستماع واحترام الاختلافات الثقافية وإشراك المجتمع في القرارات."
+        },
+        {
+          "en": "Limiting communication to formal announcements.",
+          "ar": "حصر التواصل في الإعلانات الرسمية."
+        }
+      ],
+      "correctAnswer": 2,
+      "points": 20
+    },
+    {
+      "id": 4,
+      "type": "multiple-choice",
+      "icon": "🧩",
+      "question": {
+        "en": "What is the best way to handle disagreements between partners?",
+        "ar": "ما أفضل طريقة للتعامل مع الخلافات بين الشركاء؟"
+      },
+      "options": [
+        {
+          "en": "Ignore the disagreement.",
+          "ar": "تجاهل الخلاف."
+        },
+        {
+          "en": "End the partnership immediately.",
+          "ar": "إنهاء الشراكة فوراً."
+        },
+        {
+          "en": "Let one partner make all decisions.",
+          "ar": "ترك جميع القرارات لشريك واحد."
+        },
+        {
+          "en": "Communicate openly and work toward a mutually acceptable solution.",
+          "ar": "التواصل بشفافية والعمل للوصول إلى حل مقبول للجميع."
+        }
+      ],
+      "correctAnswer": 3,
+      "points": 20
+    },
+    {
+      "id": 5,
+      "type": "multiple-choice",
+      "icon": "♻️",
+      "question": {
+        "en": "What helps ensure the sustainability of a community partnership?",
+        "ar": "ما الذي يساعد على استدامة الشراكة المجتمعية؟"
+      },
+      "options": [
+        {
+          "en": "Depending on one person only.",
+          "ar": "الاعتماد على شخص واحد فقط."
+        },
+        {
+          "en": "Clear shared goals, continuous communication, and regular evaluation.",
+          "ar": "وضوح الأهداف المشتركة واستمرار التواصل والتقييم الدوري."
+        },
+        {
+          "en": "Avoiding monitoring and evaluation.",
+          "ar": "تجنب المتابعة والتقييم."
+        },
+        {
+          "en": "Working without a long-term plan.",
+          "ar": "العمل دون خطة طويلة المدى."
+        }
+      ],
+      "correctAnswer": 1,
+      "points": 20
+    }
+  ]
+}

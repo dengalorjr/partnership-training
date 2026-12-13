@@ -1,0 +1,8 @@
+.exam-meta{display:block;margin-top:6px;opacity:.8;font-size:.82rem}
+.timer-box{margin:14px 0;font-weight:700;font-variant-numeric:tabular-nums}
+.timer-box.low{color:#D94A4A}
+.review-box{max-width:860px;margin:28px auto 0}
+.review-item{background:#fff;border-radius:14px;padding:14px 18px;margin:10px 0;border-inline-start:6px solid #249B62;box-shadow:0 2px 10px rgba(23,43,77,.08)}
+.review-item.bad{border-inline-start-color:#D94A4A}
+.review-item p{margin:6px 0 0;color:#55657A}
+.site-footer a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}

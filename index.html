@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172B4D">
+  <meta name="description" content="Bilingual Community Partnership and Networking Workshop assessment platform.">
+  <title>Community Partnership & Networking Workshop</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/platform.css">
+</head>
+<body>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="mark" viewBox="0 0 48 48">
+      <g stroke="#7FA3DB" stroke-width="2.5" stroke-linecap="round"><path d="M24 24 11 11M24 24l13-13M24 24 11 37M24 24l13 13"/></g>
+      <g fill="#fff"><circle cx="11" cy="11" r="4.5"/><circle cx="37" cy="11" r="4.5"/><circle cx="11" cy="37" r="4.5"/><circle cx="37" cy="37" r="4.5"/></g>
+      <circle cx="24" cy="24" r="7.5" fill="#F28C28" stroke="#fff" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 20a5 5 0 0 0-3-4.5"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7M15 8h5v5"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></symbol>
+    <symbol id="i-badge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8 5.2-5.6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#" id="brandHome" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true"><svg class="mark"><use href="#mark"/></svg></span>
+        <span class="brand-copy"><strong>CONNECT</strong><small>Community Partnership Workshop</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="online-pill"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="private">Private assessment</span></span>
+        <button class="language-btn" id="languageToggle" type="button" aria-label="Switch language"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg><span id="languageLabel">العربية</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- Welcome -->
+    <section class="screen active" id="welcomeScreen" aria-labelledby="heroTitle">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span data-i18n="workshopTag">Community learning experience</span></div>
+          <h1 id="heroTitle" data-i18n="heroTitle">Stronger connections.<br><em>Greater community impact.</em></h1>
+          <p class="hero-description" data-i18n="heroText">Explore what you know about partnership and networking, then put your learning into action.</p>
+          <div class="hero-points">
+            <div><span class="point-icon"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></span><span data-i18n="point1">Build meaningful partnerships</span></div>
+            <div><span class="point-icon"><svg class="icon" aria-hidden="true"><use href="#i-people"/></svg></span><span data-i18n="point2">Connect people and resources</span></div>
+            <div><span class="point-icon"><svg class="icon" aria-hidden="true"><use href="#i-trend"/></svg></span><span data-i18n="point3">Create lasting community impact</span></div>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img src="./assets/community-network.svg" alt="Illustration of people connected in a community network" width="520" height="440">
+          <p class="art-caption" data-i18n="artCaption">Every connection can create change</p>
+        </div>
+      </div>
+
+      <div class="welcome-panel">
+        <div class="panel-heading"><div><span class="section-kicker" data-i18n="examsKicker">Choose an assessment</span><h2 data-i18n="examsHeading">Available assessments</h2></div></div>
+        <div class="assessment-cards" id="examList" aria-live="polite"></div>
+        <div class="privacy-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="privacyShort">Your answers stay on this device. No account or sensitive information is required.</span></div>
+      </div>
+    </section>
+
+    <!-- Participant info -->
+    <section class="screen" id="infoScreen" aria-label="Participant information">
+      <div class="welcome-panel">
+        <button class="text-button arrow-start" id="infoBack" type="button"><span data-i18n="backHome">Back to home</span></button>
+        <div class="panel-heading"><div><span class="section-kicker" id="infoCategory"></span><h2 id="infoTitle"></h2><p class="field-hint" id="infoDesc"></p></div><div class="duration"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span id="infoMeta"></span></div></div>
+        <label class="field-label" for="participantName" data-i18n="nameLabel">Your name</label>
+        <input id="participantName" class="name-input" type="text" maxlength="70" autocomplete="name" data-i18n-placeholder="namePlaceholder" aria-describedby="nameHint nameError">
+        <p class="field-error" id="nameError" role="alert"></p>
+        <p class="field-hint" id="nameHint" data-i18n="nameHint">Your name will appear on your personal result report.</p>
+        <label class="field-label" for="participantOrg" data-i18n="orgLabel">Organization / group (optional)</label>
+        <input id="participantOrg" class="name-input" type="text" maxlength="70" data-i18n-placeholder="orgPlaceholder">
+        <label class="field-label" for="participantId" data-i18n="idLabel">Participant ID (optional)</label>
+        <input id="participantId" class="name-input" type="text" maxlength="30" data-i18n-placeholder="idPlaceholder">
+        <button class="button button-primary arrow-end" id="startExam" type="button" style="margin-top:22px"><span data-i18n="startExam">Start assessment</span></button>
+      </div>
+    </section>
+
+    <!-- Quiz -->
+    <section class="screen" id="quizScreen" aria-label="Assessment">
+      <div class="quiz-topline">
+        <button class="text-button arrow-start" id="backHome" type="button"><span data-i18n="backHome">Back to home</span></button>
+        <span class="quiz-type" id="quizTypeLabel"></span>
+      </div>
+      <div class="quiz-layout">
+        <aside class="quiz-aside">
+          <span class="section-kicker" data-i18n="yourProgress">Your progress</span>
+          <div class="progress-number"><strong id="progressNumber">01</strong><span id="progressTotal">/ 05</span></div>
+          <div class="progress-track" id="progressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1"><span id="progressFill"></span></div>
+          <div class="duration timer-box hidden" id="timerBox" role="timer"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span id="timerText">00:00</span></div>
+          <p data-i18n="progressHint">Take your time. Choose the answer that best reflects your understanding.</p>
+        </aside>
+        <div class="question-card">
+          <div class="question-meta"><span id="questionCount">Question 01 of 05</span><span class="question-chip" id="questionCategory">Partnership</span></div>
+          <div class="question-icon" id="questionIcon" aria-hidden="true">🤝</div>
+          <h2 id="questionText" tabindex="-1"></h2>
+          <p class="field-hint" id="selectHint"></p>
+          <div class="answers-list" id="answersList"></div>
+          <p class="validation-message" id="validationMessage" role="alert"></p>
+          <div class="quiz-controls">
+            <button class="button button-secondary arrow-start" id="previousQuestion" type="button"><span data-i18n="previous">Previous</span></button>
+            <button class="button button-primary arrow-end" id="nextQuestion" type="button"><span data-i18n="next">Next question</span></button>
+            <button class="button button-accent check-end hidden" id="submitQuiz" type="button"><span data-i18n="submit">Submit assessment</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Completion -->
+    <section class="screen completion-screen" id="completionScreen" aria-labelledby="completedTitle">
+      <div class="completion-icon" aria-hidden="true"><svg class="icon" style="width:48px;height:48px;stroke-width:2.6"><use href="#i-check"/></svg></div>
+      <span class="section-kicker" data-i18n="completedLabel">Assessment completed</span>
+      <h1 id="completedTitle" data-i18n="completedTitle">You did it!</h1>
+      <p data-i18n="completedText">Thank you for taking part. Your answers have been recorded on this device.</p>
+      <button class="button button-primary arrow-end" id="viewResults" type="button"><span data-i18n="viewResults">View my results</span></button>
+    </section>
+
+    <!-- Results -->
+    <section class="screen" id="resultsScreen" aria-labelledby="resultsTitle">
+      <div class="results-heading">
+        <div><span class="section-kicker" data-i18n="personalReport">Your personal report</span><h1 id="resultsTitle" data-i18n="resultsTitle">Your result, your next step.</h1><p data-i18n="resultsSubtitle">Every new connection begins with learning.</p></div>
+        <button class="text-button" id="resultsHome" type="button"><svg class="icon" aria-hidden="true"><use href="#i-home"/></svg><span data-i18n="home">Home</span></button>
+      </div>
+      <article class="result-report" id="resultReport">
+        <div class="report-top">
+          <div class="report-brand"><span class="mini-brand" aria-hidden="true"><svg class="mark"><use href="#mark"/></svg></span><span><strong>CONNECT</strong><small>Community Partnership Workshop</small></span></div>
+          <span class="report-type" id="resultType"></span>
+        </div>
+        <div class="report-main">
+          <div class="score-ring" id="scoreRing" role="img"><div><strong id="scoreValue">0%</strong><small data-i18n="yourScore">Your score</small></div></div>
+          <div class="participant-block"><span class="section-kicker" data-i18n="preparedFor">Prepared for</span><h2 id="resultName"></h2><p id="resultDate"></p><div class="result-status" id="resultStatus"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span id="resultStatusText"></span></div></div>
+        </div>
+        <div class="score-stats">
+          <div class="stat-box correct-stat"><span class="stat-symbol" aria-hidden="true">✓</span><div><strong id="correctCount">0</strong><small data-i18n="correctAnswers">Correct answers</small></div></div>
+          <div class="stat-box incorrect-stat"><span class="stat-symbol" aria-hidden="true">×</span><div><strong id="incorrectCount">0</strong><small data-i18n="incorrectAnswers">Incorrect answers</small></div></div>
+          <div class="stat-box total-stat"><span class="stat-symbol" aria-hidden="true">#</span><div><strong id="totalCount">5</strong><small data-i18n="totalQuestions">Total questions</small></div></div>
+        </div>
+        <div class="motivation-box"><span class="motivation-star" aria-hidden="true">✦</span><p id="motivationText"></p></div>
+        <div class="report-footer"><span data-i18n="footerMotto">Connect · Collaborate · Create change</span><span>Egypt · <span id="reportYear"></span></span></div>
+      </article>
+      <div class="review-box hidden" id="reviewBox"><h3 data-i18n="reviewTitle">Answer review</h3><div id="reviewList"></div></div>
+      <div class="result-actions">
+        <button class="button button-primary" id="shareWhatsApp" type="button"><svg class="icon" aria-hidden="true"><use href="#i-share"/></svg><span data-i18n="shareWhatsApp">Share results via WhatsApp</span></button>
+        <button class="button button-secondary" id="downloadImage" type="button"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span data-i18n="downloadImage">Download result image</span></button>
+        <button class="button button-ghost" id="newAssessment" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg><span data-i18n="newAssessment">Start a new assessment</span></button>
+      </div>
+      <p class="share-hint" data-i18n="shareHint">WhatsApp can open with your result text. If image sharing is not supported on your device, download the image and attach it in WhatsApp.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>© <span id="footerYear"></span> CONNECT Workshop</span><span data-i18n="footerPrivacy">Your privacy matters • Results are stored locally</span><a href="./exam-builder.html" data-i18n="builderLink">Exam builder</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="resultCanvas" width="1080" height="1350" class="offscreen-canvas" aria-hidden="true"></canvas>
+  <script src="./js/translations.js"></script>
+  <script src="./js/exam-manager.js"></script>
+  <script src="./js/scoring.js"></script>
+  <script src="./js/whatsapp.js"></script>
+  <script src="./js/image-generator.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

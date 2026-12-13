@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" role="img" aria-label="Network of connected people">
+  <defs>
+    <symbol id="p" viewBox="-16 -16 32 32"><circle cx="0" cy="-5" r="6.5"/><path d="M-12 14a12 10 0 0 1 24 0z"/></symbol>
+  </defs>
+  <circle cx="260" cy="220" r="150" fill="none" stroke="#7FA3DB" stroke-width="2" stroke-dasharray="4 10" opacity=".55"/>
+  <g stroke="#7FA3DB" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6">
+    <path d="M260 220 100 100M260 220 430 90M260 220 470 285M260 220 300 395M260 220 110 320"/>
+    <path d="M100 100 430 90M430 90 470 285M470 285 300 395M300 395 110 320M110 320 100 100" opacity=".45" stroke-dasharray="2 9"/>
+  </g>
+  <g>
+    <circle cx="100" cy="100" r="36" fill="#fff"/>
+    <circle cx="430" cy="90" r="36" fill="#2457A6" stroke="#fff" stroke-width="4"/>
+    <circle cx="470" cy="285" r="36" fill="#fff"/>
+    <circle cx="300" cy="395" r="36" fill="#EAF2FC"/>
+    <circle cx="110" cy="320" r="36" fill="#2457A6" stroke="#fff" stroke-width="4"/>
+  </g>
+  <g>
+    <use href="#p" x="76" y="76" width="48" height="48" fill="#2457A6"/>
+    <use href="#p" x="406" y="66" width="48" height="48" fill="#fff"/>
+    <use href="#p" x="446" y="261" width="48" height="48" fill="#2457A6"/>
+    <use href="#p" x="276" y="371" width="48" height="48" fill="#2457A6"/>
+    <use href="#p" x="86" y="296" width="48" height="48" fill="#fff"/>
+  </g>
+  <circle cx="260" cy="220" r="66" fill="#F28C28" stroke="#fff" stroke-width="5"/>
+  <g fill="none" stroke="#172B4D" stroke-width="7" stroke-linecap="round">
+    <circle cx="246" cy="220" r="20"/><circle cx="274" cy="220" r="20"/>
+  </g>
+  <g fill="#F28C28"><circle cx="365" cy="160" r="8"/><circle cx="165" cy="215" r="6" fill="#EAF2FC"/><circle cx="385" cy="355" r="6"/></g>
+</svg>
